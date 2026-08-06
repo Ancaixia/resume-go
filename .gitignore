@@ -1,0 +1,14 @@
+# Build artifacts
+/bin/
+*.exe
+
+# Local output from --output runs
+result.json
+result.txt
+score.json
+resume.json
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
