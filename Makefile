@@ -1,7 +1,7 @@
 # Makefile for resume-cli
 #
 # Common tasks:
-#   make build      - compile the binary into ./bin/resume-cli
+#   make build      - compile the binary into ./bin/resume-cli (Windows 下为 ./bin/resume-cli.exe)
 #   make test       - run all Go tests
 #   make samples    - (re)generate the demo sample files into ./samples
 #   make run        - build then print the built-in help
@@ -11,7 +11,14 @@
 #   make docker     - build a Docker image named resume-cli
 #   make demo       - build, generate samples, and run all 3 commands in --mock mode
 
-BINARY      := bin/resume-cli
+# 跨平台后缀：Windows 上 Go 不会自动给 -o 补 .exe，这里显式加上
+ifeq ($(OS),Windows_NT)
+EXE := .exe
+else
+EXE :=
+endif
+
+BINARY      := bin/resume-cli$(EXE)
 PKG         := github.com/example/resume-cli
 IMAGE       := resume-cli
 

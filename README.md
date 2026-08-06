@@ -62,11 +62,21 @@ export OPENAI_API_KEY="ollama"   # Ollama 不校验 key，任意非空值即可
 ### 方式一：从源码编译（推荐）
 
 ```bash
-git clone <repo-url> && cd resume-cli
-make build          # 产物输出到 ./bin/resume-cli
-# 或
+git clone <repo-url> && cd resume-go
+
+# Linux / macOS / Git Bash（产物为 ./bin/resume-cli）
 go build -o bin/resume-cli .
+
+# Windows（cmd / PowerShell）—— 必须显式带 .exe，否则产物无扩展名无法直接运行
+go build -o bin/resume-cli.exe .
+
+# 或（仅 Linux / macOS / WSL，需安装 make；Windows 下也会自动加 .exe 后缀）
+make build
 ```
+
+> 平台说明：`make` 在 Linux / macOS / WSL 中原生可用；Windows 原生（cmd / PowerShell）及部分 Git Bash 环境默认未自带 `make`。任意平台都可直接使用上方及下文的 `go build` / `go run` / `go test` 命令，效果与各 `make` 目标完全一致，无需安装额外工具。
+>
+> **Windows 运行二进制**：`go build` 在 Windows 上产物为 `bin/resume-cli.exe`。在 cmd / PowerShell 中从当前目录运行需加 `.\` 前缀并带 `.exe`，例如 `.\bin\resume-cli.exe parse .\samples\resume.pdf`。Linux / macOS / Git Bash 可省略 `.exe` 与 `.\`，直接用 `./bin/resume-cli`。
 
 ### 方式二：生成示例文件（可选）
 
@@ -96,6 +106,8 @@ docker run --rm resume-cli --help
 | `--verbose` / `-v` | 向 stderr 输出处理过程日志 |
 | `--help` / `-h` | 显示帮助信息 |
 
+> **Windows 用户**：本节命令中的 `resume-cli` 在本机请替换为 `resume-cli.exe`，且从当前目录运行时需加 `.\` 前缀（例如 `.\bin\resume-cli.exe parse .\samples\resume.pdf`）。Linux / macOS / Git Bash 无需改动。
+
 ### 1. parse —— 提取 PDF 文本
 
 ```bash
@@ -112,7 +124,7 @@ resume-cli parse ./resume.pdf [--output text.txt] [--verbose]
 ### 2. extract —— AI 结构化提取
 
 ```bash
-resume-cli extract ./resume.pdf [--output resume.json] [--mock] [--verbose]
+./bin/resume-cli extract ./resume.pdf [--output resume.json] [--mock] [--verbose]
 ```
 
 输出示例：
@@ -163,6 +175,8 @@ resume-cli score ./resume.pdf --jd ./jd.txt [--output score.json] [--mock] [--ve
 
 ## 示例输入和输出
 
+> **Windows 提示**：本节的 `./bin/resume-cli` 请替换为 `.\bin\resume-cli.exe`（注意 `.exe` 与 `.\` 前缀）。
+
 项目自带示例文件（运行 `make samples` 生成）：
 
 - `samples/resume.pdf` —— 一份中文示例简历
@@ -211,7 +225,7 @@ export OPENAI_API_KEY="sk-xxxx"
 ## 项目结构
 
 ```
-resume-cli/
+resume-go/
 ├── main.go                  # 程序入口，分发子命令
 ├── Makefile                 # 常用构建/测试/演示任务
 ├── Dockerfile               # 多阶段构建，scratch 运行
